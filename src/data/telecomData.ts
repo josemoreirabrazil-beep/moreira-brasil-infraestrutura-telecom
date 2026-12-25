@@ -3,19 +3,19 @@ export const COMPANY_INFO = {
   shortBrand: 'MOREIRA BRASIL',
   brandSuffix: 'Infraestrutura & Torres Telecom',
   cnpj: '68.603.032/0001-15',
+  address: 'Av. Tancredo Neves, 2539, Edif. CEO Salvador Shopping, Torre Londres, Sala 2609, Salvador - BA',
   baseOperacional: 'Bahia — Atendimento em todo o Nordeste e Brasil',
   email: 'contato@moreirabrasilconstrucoes.com.br',
   whatsappDisplay: '(73) 99859-9213',
   whatsappNumber: '5573998599213',
   whatsappDefaultUrl:
-    'https://wa.me/5573998599213?text=Ol%C3%A1%2C%20gostaria%20de%20cotar%20uma%20obra%20de%20infraestrutura%20de%20torre%20de%20telecomunica%C3%A7%C3%B5es.',
-  maosEmObraUrl: 'https://maosemobra.com.br',
-  maosEmObraDomain: 'maosemobra.com.br',
+    'https://wa.me.',
 } as const;
 
 export const HERO_IMAGE = '/src/assets/images/hero_telecom_tower_1797034449010.jpg';
 
 export type SiteModality =
+  | 'Torre 40m Completa (4G/5G Rádio + Fibra)'
   | 'Greenfield (Solo)'
   | 'Rooftop (Topo de Prédio)'
   | 'Manutenção Preventiva (O&M)'
@@ -28,6 +28,7 @@ export type StructureType =
   | 'Site Compartilhado (Colocation)';
 
 export type EstimatedHeight =
+  | '40m (Turnkey 4G/5G)'
   | 'Até 30m'
   | '30m a 60m'
   | 'Acima de 60m'
@@ -37,6 +38,54 @@ export type MobilizationDeadline =
   | 'Urgente / Imediato'
   | 'Até 15 dias'
   | '30 dias ou mais';
+
+export interface PhysicalFinancialMilestone {
+  stage: string;
+  period: string;
+  deliverable: string;
+  weightPercent: number;
+}
+
+export const TURNKEY_40M_SCHEDULE: PhysicalFinancialMilestone[] = [
+  {
+    stage: 'Etapa 01 · Civil & Fundações',
+    period: 'Dias 01 a 12',
+    deliverable: 'Sondagem SPT, terraplenagem, blocos de fundação em concreto armado (FCK 30 MPa), muro/gradil e brita.',
+    weightPercent: 25,
+  },
+  {
+    stage: 'Etapa 02 · Estrutura 40m',
+    period: 'Dias 13 a 28',
+    deliverable: 'Montagem da torre autoportante 40m galvanizada a fogo, torqueamento calibrado e esteiramento vertical/horizontal.',
+    weightPercent: 25,
+  },
+  {
+    stage: 'Etapa 03 · Energia & SPDA',
+    period: 'Dias 29 a 40',
+    deliverable: 'Padrão trifásico Coelba/Neoenergia, QGBT, malha de aterramento profundo e SPDA (NBR 5419) com laudo ôhmico.',
+    weightPercent: 20,
+  },
+  {
+    stage: 'Etapa 04 · Rádio 4G/5G & Fibra',
+    period: 'Dias 41 a 52',
+    deliverable: 'Suportes para antenas setoriais 4G/5G e enlace de rádio MW + dutos PEAD subterrâneos, caixa de emenda e DIO.',
+    weightPercent: 20,
+  },
+  {
+    stage: 'Etapa 05 · Balizamento & ATP',
+    period: 'Dias 53 a 60',
+    deliverable: 'Pintura aeronáutica, balizamento noturno COMAER, testes de aceitação (ATP), As-Built e entrega Turnkey.',
+    weightPercent: 10,
+  },
+];
+
+export const TURNKEY_40M_SCOPE_ITEMS: string[] = [
+  'Infraestrutura Passiva Completa: Base civil em concreto armado, fechamento perimetral, portão técnico e pátio britado.',
+  'Verticalização 40m: Torre autoportante treliçada galvanizada a fogo (ABNT NBR 8800) com suportes para 4G/5G e enlace de rádio.',
+  'Transmissão Rádio + Preparação Fibra Óptica: Esteiramento dedicado para cabos RF/Rádio MW + banco de dutos PEAD e caixas de passagem ópticas.',
+  'Energia & Proteção: Padrão de entrada concessionária, quadro QGBT, DPS, malha de aterramento e SPDA certificado (NBR 5419).',
+  'Conformidade Aeronáutica: Pintura diurna laranja/branco e sistema de balizamento noturno homologado COMAER/ANATEL.',
+];
 
 export interface ServiceItem {
   id: string;
@@ -56,27 +105,27 @@ export const SERVICES_CATALOG: ServiceItem[] = [
   {
     id: 'civil-greenfield-rooftop',
     number: '01',
-    category: 'Obras Civis · Greenfield & Rooftop',
-    title: 'Implantação Civil de Sites (Greenfield e Rooftop)',
+    category: 'Turnkey 40m · Civil & Greenfield',
+    title: 'Implantação Completa de Torre 40m (4G/5G Rádio + Fibra)',
     summary:
-      'Execução integral da infraestrutura civil para implantação de estações rádio base (ERB) em áreas rurais, rodovias e centros urbanos, com controle tecnológico de concreto e entrega pronta para ativação.',
+      'Execução integral Turnkey de estações rádio base (ERB) de 40 metros com infraestrutura passiva, enlace de rádio, dutos para fibra óptica, energia e entrega pronta para ativação em 60 dias.',
     deliverables: [
-      'Terraplenagem, sondagem SPT e acesso viário técnico',
-      'Execução de bases, estacas e blocos de fundação em concreto armado',
-      'Muros de fechamento em alvenaria estrutural, gradis, concertina e portões',
-      'Drenagem pluvial, pavimentação e camada de brita graduada no pátio do site',
+      'Terraplenagem, sondagem SPT e blocos de fundação em concreto armado (FCK 30 MPa)',
+      'Montagem de torre autoportante 40m com suportes para setoriais 4G/5G e enlace de rádio',
+      'Infraestrutura óptica completa: banco de dutos PEAD, caixas de passagem e preparação DIO',
+      'Muros de fechamento, gradis, drenagem pluvial e camada de brita graduada no pátio',
     ],
-    standards: 'ABNT NBR 6118 · NR-18 · Controle FCK',
+    standards: 'ABNT NBR 6118 · NBR 8800 · NR-18 · Turnkey 60 Dias',
     image: '/src/assets/images/service_civil_greenfield_1797034449944.jpg',
     imageAlt:
       'Base de fundação em concreto armado, pátio em brita, muro e gradil metálico de site Greenfield de telecomunicações',
-    linkedModality: 'Greenfield (Solo)',
+    linkedModality: 'Torre 40m Completa (4G/5G Rádio + Fibra)',
   },
   {
     id: 'estruturas-metalicas',
     number: '02',
     category: 'Verticalização · Montagem Pesada',
-    title: 'Montagem de Estruturas Metálicas e Camuflagem',
+    title: 'Montagem de Estruturas Metálicas e Rooftop',
     summary:
       'Içamento, montagem, torqueamento calibrado e adequação estrutural de suportes verticais 4G/5G com equipes certificadas em altura e rastreabilidade de torque por seção.',
     deliverables: [
@@ -179,6 +228,7 @@ export const COMPLIANCE_NORMS: ComplianceNorm[] = [
 ];
 
 export const SITE_MODALITIES: SiteModality[] = [
+  'Torre 40m Completa (4G/5G Rádio + Fibra)',
   'Greenfield (Solo)',
   'Rooftop (Topo de Prédio)',
   'Manutenção Preventiva (O&M)',
@@ -193,6 +243,7 @@ export const STRUCTURE_TYPES: StructureType[] = [
 ];
 
 export const ESTIMATED_HEIGHTS: EstimatedHeight[] = [
+  '40m (Turnkey 4G/5G)',
   'Até 30m',
   '30m a 60m',
   'Acima de 60m',
@@ -218,7 +269,12 @@ export interface ScopeFormData {
 
 export function getApplicableNorms(data: ScopeFormData): string[] {
   const norms = new Set<string>();
-  if (data.modality === 'Greenfield (Solo)') {
+  if (data.modality === 'Torre 40m Completa (4G/5G Rádio + Fibra)') {
+    norms.add('ABNT NBR 6118 & NBR 8800 (Civil & Torre 40m)');
+    norms.add('NR-18 & NR-35 (Obra Civil & Montagem em Altura)');
+    norms.add('NR-10 & NBR 5419 (Energia, Aterramento & SPDA)');
+    norms.add('ANATEL / COMAER (Enlace Rádio, Fibra & Balizamento)');
+  } else if (data.modality === 'Greenfield (Solo)') {
     norms.add('NR-18 (Obra Civil / Fundações)');
     norms.add('NR-35 (Montagem em Altura)');
     norms.add('NBR 5419 (Aterramento / SPDA)');
@@ -236,7 +292,11 @@ export function getApplicableNorms(data: ScopeFormData): string[] {
     norms.add('Padrão Concessionária (Coelba / Neoenergia)');
   }
 
-  if (data.estimatedHeight === 'Acima de 60m' || data.estimatedHeight === '30m a 60m') {
+  if (
+    data.estimatedHeight === 'Acima de 60m' ||
+    data.estimatedHeight === '30m a 60m' ||
+    data.estimatedHeight === '40m (Turnkey 4G/5G)'
+  ) {
     norms.add('COMAER (Balizamento Aeronáutico)');
   }
   return Array.from(norms);
@@ -244,6 +304,10 @@ export function getApplicableNorms(data: ScopeFormData): string[] {
 
 export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string): string {
   const norms = getApplicableNorms(data).join(' | ');
+  const isTurnkey40m =
+    data.modality === 'Torre 40m Completa (4G/5G Rádio + Fibra)' ||
+    data.estimatedHeight === '40m (Turnkey 4G/5G)';
+
   const lines = [
     'SOLICITAÇÃO DE PROPOSTA TÉCNICA (RFx / B2B) — MOREIRA BRASIL',
     `Protocolo: ${protocolCode}`,
@@ -259,7 +323,21 @@ export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string):
     `Normas Aplicáveis: ${norms}`,
   ];
 
+  if (isTurnkey40m) {
+    lines.push('--------------------------------------------------');
+    lines.push('ESCOPO TÉCNICO TURNKEY 40M (4G/5G RÁDIO + FIBRA):');
+    TURNKEY_40M_SCOPE_ITEMS.forEach((item, idx) => {
+      lines.push(`${idx + 1}. ${item}`);
+    });
+    lines.push('--------------------------------------------------');
+    lines.push('CRONOGRAMA FÍSICO-FINANCEIRO PADRÃO (60 DIAS):');
+    TURNKEY_40M_SCHEDULE.forEach((m) => {
+      lines.push(`• ${m.stage} (${m.period}) — ${m.weightPercent}%: ${m.deliverable}`);
+    });
+  }
+
   if (data.siteNotes.trim()) {
+    lines.push('--------------------------------------------------');
     lines.push(`Observações / ID do Site: ${data.siteNotes.trim()}`);
   }
 
@@ -270,7 +348,7 @@ export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string):
 }
 
 export function buildWhatsAppDispatchUrl(briefText: string): string {
-  return `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(briefText)}`;
+  return `https://wa.me${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(briefText)}`;
 }
 
 export function buildEmailDispatchUrl(data: ScopeFormData, briefText: string, protocolCode: string): string {

@@ -21,6 +21,8 @@ import {
   SITE_MODALITIES,
   type SiteModality,
   STRUCTURE_TYPES,
+  TURNKEY_40M_SCHEDULE,
+  TURNKEY_40M_SCOPE_ITEMS,
 } from '../data/telecomData';
 
 interface ScopeSimulatorProps {
@@ -55,9 +57,9 @@ export function ScopeSimulator({
   preselectNonce,
 }: ScopeSimulatorProps) {
   const [formData, setFormData] = useState<ScopeFormData>({
-    modality: 'Greenfield (Solo)',
+    modality: 'Torre 40m Completa (4G/5G Rádio + Fibra)',
     structureType: 'Torre Autoportante',
-    estimatedHeight: '30m a 60m',
+    estimatedHeight: '40m (Turnkey 4G/5G)',
     location: '',
     mobilizationDeadline: 'Até 15 dias',
     companyName: '',
@@ -83,15 +85,20 @@ export function ScopeSimulator({
         estimatedHeight:
           preselectedModality === 'Adequação Elétrica / Aterramento'
             ? 'Não se aplica'
-            : prev.estimatedHeight === 'Não se aplica'
-              ? '30m a 60m'
-              : prev.estimatedHeight,
+            : preselectedModality === 'Torre 40m Completa (4G/5G Rádio + Fibra)'
+              ? '40m (Turnkey 4G/5G)'
+              : prev.estimatedHeight === 'Não se aplica'
+                ? '30m a 60m'
+                : prev.estimatedHeight,
       }));
       setGeneratedBrief(null);
     }
   }, [preselectedModality, preselectNonce]);
 
   const liveNorms = getApplicableNorms(formData);
+  const isTurnkey40m =
+    formData.modality === 'Torre 40m Completa (4G/5G Rádio + Fibra)' ||
+    formData.estimatedHeight === '40m (Turnkey 4G/5G)';
 
   function validateForm(data: ScopeFormData): ValidationErrors {
     const nextErrors: ValidationErrors = {};
@@ -118,6 +125,7 @@ export function ScopeSimulator({
 
     const protocol = generateProtocolCode();
     const text = formatTechnicalBrief(formData, protocol);
+
     setGeneratedBrief({
       protocol,
       text,
@@ -146,7 +154,9 @@ export function ScopeSimulator({
     setCopied(false);
   }
 
-  const whatsAppUrl = generatedBrief ? buildWhatsAppDispatchUrl(generatedBrief.text) : '';
+  const whatsAppUrl = generatedBrief
+    ? buildWhatsAppDispatchUrl(generatedBrief.text)
+    : '';
   const emailUrl = generatedBrief
     ? buildEmailDispatchUrl(
         generatedBrief.snapshot,
@@ -171,7 +181,8 @@ export function ScopeSimulator({
           </h2>
           <p className="text-[15px] text-slate-600 leading-relaxed">
             Configure os parâmetros técnicos do site abaixo. Ao confirmar, geramos o memorial
-            resumido de RFx pronto para envio imediato via WhatsApp Comercial ou E-mail Corporativo.
+            resumido de RFx com cronograma físico-financeiro pronto para envio imediato via
+            WhatsApp Comercial ou E-mail Corporativo.
           </p>
         </div>
 
@@ -198,7 +209,14 @@ export function ScopeSimulator({
                         type="button"
                         aria-pressed={active}
                         onClick={() => {
-                          setFormData((prev) => ({ ...prev, modality: option }));
+                          setFormData((prev) => ({
+                            ...prev,
+                            modality: option,
+                            estimatedHeight:
+                              option === 'Torre 40m Completa (4G/5G Rádio + Fibra)'
+                                ? '40m (Turnkey 4G/5G)'
+                                : prev.estimatedHeight,
+                          }));
                           setGeneratedBrief(null);
                         }}
                         className={`text-left px-4 py-3 min-h-[44px] rounded-sm border text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316] ${
@@ -447,8 +465,8 @@ export function ScopeSimulator({
             {/* Submit Button */}
             <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="text-xs text-slate-500">
-                Resposta técnica inicial para Operadoras e TowerCos com emissão de proposta formal e
-                cronograma.
+                Resposta técnica inicial para Operadoras e TowerCos com emissão de proposta formal
+                e cronograma físico-financeiro.
               </p>
               <button
                 type="submit"
@@ -479,6 +497,7 @@ export function ScopeSimulator({
                       : 'Resumo Técnico da Cotação B2B'}
                   </h3>
                 </div>
+
                 {generatedBrief && (
                   <button
                     type="button"
@@ -545,6 +564,54 @@ export function ScopeSimulator({
                   ))}
                 </ul>
               </div>
+
+              {/* Escopo & Cronograma Físico-Financeiro Torre 40m 4G/5G */}
+              {isTurnkey40m && (
+                <div className="pt-4 border-t border-white/12 mb-6 space-y-4">
+                  <div>
+                    <p className="font-mono-tech text-[11px] text-[#F97316] uppercase tracking-wider mb-2">
+                      Escopo Turnkey · Torre 40m (4G/5G Rádio + Fibra)
+                    </p>
+                    <ul className="space-y-1.5 text-[11px] text-[#F8FAFC]/85 leading-relaxed">
+                      {TURNKEY_40M_SCOPE_ITEMS.map((item, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <span className="text-[#F97316] font-mono-tech shrink-0">0{index + 1}.</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="bg-[#1E293B]/80 border border-white/10 rounded-sm p-3.5">
+                    <div className="flex items-center justify-between mb-2.5">
+                      <p className="font-mono-tech text-[11px] font-bold text-[#F8FAFC]">
+                        CRONOGRAMA FÍSICO-FINANCEIRO (60 DIAS)
+                      </p>
+                      <span className="font-mono-tech text-[10px] px-2 py-0.5 bg-[#F97316]/20 text-[#F97316] rounded-sm">
+                        100% TURNKEY
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      {TURNKEY_40M_SCHEDULE.map((m) => (
+                        <div
+                          key={m.stage}
+                          className="text-[11px] border-b border-white/10 pb-1.5 last:border-b-0 last:pb-0"
+                        >
+                          <div className="flex items-center justify-between font-medium text-[#F8FAFC]">
+                            <span>{m.stage}</span>
+                            <span className="font-mono-tech text-[#F97316]">
+                              {m.period} · {m.weightPercent}%
+                            </span>
+                          </div>
+                          <p className="text-[#F8FAFC]/70 text-[10px] mt-0.5 leading-snug">
+                            {m.deliverable}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Formatted Brief Box Once Generated */}
               {generatedBrief && (
@@ -613,7 +680,7 @@ export function ScopeSimulator({
                       Enviar Escopo para Engenharia
                     </strong>{' '}
                     para liberar os botões de envio direto via WhatsApp Comercial e E-mail
-                    Corporativo com o resumo técnico preenchido automaticamente.
+                    Corporativo com o resumo técnico e cronograma preenchidos automaticamente.
                   </p>
                 </div>
               )}
