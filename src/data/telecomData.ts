@@ -357,3 +357,4 @@ export function buildEmailDispatchUrl(data: ScopeFormData, briefText: string, pr
   const subject = `[RFx B2B ${protocolCode}] ${data.modality} — ${data.location.trim()} (${data.companyName.trim()})`;
   return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText)}`;
 }
+
