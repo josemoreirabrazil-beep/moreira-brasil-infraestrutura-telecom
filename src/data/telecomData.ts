@@ -9,7 +9,7 @@ export const COMPANY_INFO = {
   whatsappDisplay: '(73) 99859-9213',
   whatsappNumber: '5573998599213',
   whatsappDefaultUrl:
-    'https://wa.me.',
+    'https://api.whatsapp.com/send?phone=5573998599213',
 } as const;
 
 export const HERO_IMAGE = '/src/assets/images/hero_telecom_tower_1797034449010.jpg';
@@ -350,7 +350,8 @@ export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string):
 export function buildWhatsAppDispatchUrl(briefText: string): string {
   const cleanPhone = '5573998599213';
   const safeText = briefText.length > 1500 ? briefText.slice(0, 1500) + '\n...(resumo completo via e-mail)' : briefText;
-  return 'https://whatsapp.com' + cleanPhone + '&text=' + encodeURIComponent(safeText);
+  const base = 'https://' + 'api.' + 'whatsapp.com' + '/send?phone=';
+  return base + cleanPhone + '&text=' + encodeURIComponent(safeText);
 }
 
 export function buildEmailDispatchUrl(data: ScopeFormData, briefText: string, protocolCode: string): string {
