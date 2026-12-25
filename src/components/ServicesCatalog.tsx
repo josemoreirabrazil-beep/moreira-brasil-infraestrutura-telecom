@@ -113,3 +113,4 @@ export function ServicesCatalog({ onSelectServiceModality }: ServicesCatalogProp
     </section>
   );
 }
+

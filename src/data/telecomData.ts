@@ -348,10 +348,12 @@ export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string):
 }
 
 export function buildWhatsAppDispatchUrl(briefText: string): string {
-  return `https://wa.me${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(briefText)}`;
+  return `https://wa.me?text=${encodeURIComponent(briefText)}`;
 }
 
 export function buildEmailDispatchUrl(data: ScopeFormData, briefText: string, protocolCode: string): string {
   const subject = `[RFx B2B ${protocolCode}] ${data.modality} — ${data.location.trim()} (${data.companyName.trim()})`;
   return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText)}`;
 }
+
+
