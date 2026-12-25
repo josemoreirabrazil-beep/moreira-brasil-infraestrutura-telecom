@@ -1,0 +1,8 @@
+{
+  "name": "Moreira Brasil — Infraestrutura & Torres Telecom",
+  "description": "Portal corporativo B2B da Moreira Brasil Construções e Serviços Ltda, especialista em construção civil, elétrica, SPDA, montagem e O&M de torres e sites 4G/5G na Bahia, Nordeste e Brasil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

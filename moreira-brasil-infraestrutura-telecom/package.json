@@ -1,0 +1,17 @@
+{
+  "name": "moreira-brasil-infraestrutura-telecom",
+  "version": "1.0.0",
+  "description": "",
+  "main": "disparar_telecom.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "resend": "^6.51.2"
+  }
+}
