@@ -684,6 +684,15 @@ export function ScopeSimulator({
                   </p>
                 </div>
               )}
+
+              <a
+                href="https://maosemobra.com.br"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-sm bg-transparent hover:bg-white/10 border border-[#F97316]/60 text-[#F97316] font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
+              >
+                <span>Cadastrar Equipe no Mãos em Obra</span>
+              </a>
             </div>
           </div>
         </div>
@@ -691,3 +700,4 @@ export function ScopeSimulator({
     </section>
   );
 }
+
