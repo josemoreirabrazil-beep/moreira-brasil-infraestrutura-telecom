@@ -348,12 +348,16 @@ export function formatTechnicalBrief(data: ScopeFormData, protocolCode: string):
 }
 
 export function buildWhatsAppDispatchUrl(briefText: string): string {
-  return `https://wa.me?text=${encodeURIComponent(briefText)}`;
+  const cleanPhone = '5573998599213';
+  const safeText = briefText.length > 1500 ? briefText.slice(0, 1500) + '\n...(resumo completo via e-mail)' : briefText;
+  return `https://whatsapp.com{cleanPhone}&text=${encodeURIComponent(safeText)}`;
+}`;
 }
 
 export function buildEmailDispatchUrl(data: ScopeFormData, briefText: string, protocolCode: string): string {
   const subject = `[RFx B2B ${protocolCode}] ${data.modality} — ${data.location.trim()} (${data.companyName.trim()})`;
   return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText)}`;
 }
+
 
 
