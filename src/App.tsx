@@ -1,3 +1,4 @@
+import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { useState } from 'react';
 import { ComplianceAndPartners } from './components/ComplianceAndPartners';
 import { Footer } from './components/Footer';
@@ -33,6 +34,7 @@ export default function App() {
         <ComplianceAndPartners />
       </main>
       <Footer />
+          <PwaInstallBanner />
     </div>
   );
 }
