@@ -1,3 +1,4 @@
+import { ESocialComplianceBadge } from './components/ESocialComplianceBadge';
 import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { useState } from 'react';
 import { ComplianceAndPartners } from './components/ComplianceAndPartners';
@@ -33,6 +34,7 @@ export default function App() {
         />
         <ComplianceAndPartners />
       </main>
+      <ESocialComplianceBadge />
       <Footer />
           <PwaInstallBanner />
     </div>
