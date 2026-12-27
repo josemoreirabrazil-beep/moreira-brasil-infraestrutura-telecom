@@ -46,7 +46,8 @@ async function sendInvite(empresa, email, categoria) {
       </h2>
       <p>Prezados da equipe de Engenharia / Suprimentos da <strong>${empresa}</strong>,</p>
       <p>
-        Apresentamos a <strong>Moreira Brazil Construções</strong> (Moreira Brasil Construções e Serviços Ltda), 
+        Apresentamos a <strong><div style="margin:16px 0;padding:12px 14px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d;font-size:13px;"><strong>Conformidade Trabalhista &amp; SST:</strong> Todas as nossas obras são executadas com <strong>equipe própria 100% registrada no eSocial (CLT)</strong>, com dossiê completo de NR-10, NR-18, NR-35 e ASOs prontos para auditoria e acesso imediato aos sites.</div>
+Moreira Brazil Construções</strong> (Moreira Brasil Construções e Serviços Ltda), 
         especializada em engenharia de infraestrutura de telecomunicações com mobilização rápida na Bahia, Nordeste e em todo o Brasil:
       </p>
       <ul>
@@ -65,7 +66,8 @@ async function sendInvite(empresa, email, categoria) {
       </p>
       <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 24px 0;" />
       <p style="font-size: 12px; color: #475569;">
-        <strong>Moreira Brazil Construções</strong> — Moreira Brasil Construções e Serviços Ltda<br/>
+        <strong><div style="margin:16px 0;padding:12px 14px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d;font-size:13px;"><strong>Conformidade Trabalhista &amp; SST:</strong> Todas as nossas obras são executadas com <strong>equipe própria 100% registrada no eSocial (CLT)</strong>, com dossiê completo de NR-10, NR-18, NR-35 e ASOs prontos para auditoria e acesso imediato aos sites.</div>
+Moreira Brazil Construções</strong> — Moreira Brasil Construções e Serviços Ltda<br/>
         CNPJ: 68.603.032/0001-15<br/>
         Endereço Comercial: Av. Tancredo Neves, 2539, Edif. CEO Salvador Shopping, Torre Londres, Sala 2609, Caminho das Árvores, Salvador - BA, CEP 41820-021<br/>
         Contato: contato@moreirabrasilservicos.com.br | Portal: https://moreirabrasilsrvicos.com.br
