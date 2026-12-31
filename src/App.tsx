@@ -1,3 +1,4 @@
+import { EngenheiroIA } from './components/EngenheiroIA';
 import { ESocialComplianceBadge } from './components/ESocialComplianceBadge';
 import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { useState } from 'react';
@@ -33,11 +34,13 @@ export default function App() {
           preselectNonce={preselectNonce}
         />
         <ComplianceAndPartners />
-      </main>
+      <EngenheiroIA />
+</main>
       <ESocialComplianceBadge />
       <Footer />
           <PwaInstallBanner />
     </div>
   );
 }
+
 

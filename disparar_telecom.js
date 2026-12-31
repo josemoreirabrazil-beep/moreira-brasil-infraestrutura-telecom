@@ -1,7 +1,5 @@
 import fs from 'fs';
-import path from 'path';
 
-// Carrega variaveis do .env ou .env.local se existirem
 for (const envFile of ['.env', '.env.local']) {
   if (fs.existsSync(envFile)) {
     const lines = fs.readFileSync(envFile, 'utf8').split(/\r?\n/);
@@ -46,8 +44,7 @@ async function sendInvite(empresa, email, categoria) {
       </h2>
       <p>Prezados da equipe de Engenharia / Suprimentos da <strong>${empresa}</strong>,</p>
       <p>
-        Apresentamos a <strong><div style="margin:16px 0;padding:12px 14px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d;font-size:13px;"><strong>Conformidade Trabalhista &amp; SST:</strong> Todas as nossas obras são executadas com <strong>equipe própria 100% registrada no eSocial (CLT)</strong>, com dossiê completo de NR-10, NR-18, NR-35 e ASOs prontos para auditoria e acesso imediato aos sites.</div>
-Moreira Brazil Construções</strong> (Moreira Brasil Construções e Serviços Ltda), 
+        Apresentamos a <strong>Moreira Brazil Construções</strong> (Moreira Brasil Construções e Serviços Ltda), 
         especializada em engenharia de infraestrutura de telecomunicações com mobilização rápida na Bahia, Nordeste e em todo o Brasil:
       </p>
       <ul>
@@ -55,22 +52,24 @@ Moreira Brazil Construções</strong> (Moreira Brasil Construções e Serviços 
         <li><strong>Obras Civis Greenfield &amp; Rooftop:</strong> Bases de concreto, cercamento, acesso e reforço estrutural.</li>
         <li><strong>Manutenção Preventiva &amp; Corretiva (O&amp;M):</strong> Equipes certificadas NR-10 e NR-35.</li>
       </ul>
+      <div style="margin:16px 0;padding:12px 14px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d;font-size:13px;">
+        <strong>Conformidade Trabalhista &amp; SST:</strong> Todas as nossas obras são executadas com <strong>equipe própria 100% registrada no eSocial (CLT)</strong>, com dossiê completo de NR-10, NR-18, NR-35 e ASOs prontos para auditoria e acesso imediato aos sites.
+      </div>
       <p>
         Estruturamos um <strong>Simulador de Escopo Técnico RFx</strong> para gerar memorial descritivo e cronograma físico-financeiro imediato:
       </p>
       <p style="margin: 24px 0;">
-        <a href="https://moreirabrasilsrvicos.com.br" 
+        <a href="https://www.moreirabrasilservicos.com.br/" 
            style="background-color: #F97316; color: #FFFFFF; padding: 12px 22px; text-decoration: none; font-weight: bold; border-radius: 4px;">
           Solicitar Cotação B2B / Simular Escopo RFx
         </a>
       </p>
       <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 24px 0;" />
       <p style="font-size: 12px; color: #475569;">
-        <strong><div style="margin:16px 0;padding:12px 14px;background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d;font-size:13px;"><strong>Conformidade Trabalhista &amp; SST:</strong> Todas as nossas obras são executadas com <strong>equipe própria 100% registrada no eSocial (CLT)</strong>, com dossiê completo de NR-10, NR-18, NR-35 e ASOs prontos para auditoria e acesso imediato aos sites.</div>
-Moreira Brazil Construções</strong> — Moreira Brasil Construções e Serviços Ltda<br/>
+        <strong>Moreira Brazil Construções</strong> — Moreira Brasil Construções e Serviços Ltda<br/>
         CNPJ: 68.603.032/0001-15<br/>
         Endereço Comercial: Av. Tancredo Neves, 2539, Edif. CEO Salvador Shopping, Torre Londres, Sala 2609, Caminho das Árvores, Salvador - BA, CEP 41820-021<br/>
-        Contato: contato@moreirabrasilservicos.com.br | Portal: https://moreirabrasilsrvicos.com.br
+        Contato: contato@moreirabrasilservicos.com.br | Portal: <a href="https://www.moreirabrasilservicos.com.br/">https://www.moreirabrasilservicos.com.br/</a>
       </p>
     </div>
   `;
@@ -92,7 +91,8 @@ Moreira Brazil Construções</strong> — Moreira Brasil Construções e Serviç
 
   if (response.ok) {
     fs.appendFileSync(SENT_LOG, `${email.trim().toLowerCase()}\n`, 'utf8');
-    const resJson = await response.json(); console.log(`[ENVIADO] ${empresa} (${email.trim()}) -> ID: ${resJson.id}`);
+    const resJson = await response.json();
+    console.log(`[ENVIADO] ${empresa} (${email.trim()}) -> ID: ${resJson.id}`);
   } else {
     const errText = await response.text();
     console.error(`[FALHA] ${empresa} (${email.trim()}) -> ${errText}`);
@@ -105,11 +105,4 @@ for (const [empresa, email, categoria] of pending) {
 }
 
 console.log('Processo de disparo telecom concluido.');
-
-
-
-
-
-
-
 
